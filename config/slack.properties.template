@@ -1,0 +1,34 @@
+# Slack Integration Configuration Template
+# 
+# SETUP INSTRUCTIONS:
+# 1. Copy this file to slack.properties: cp slack.properties.template slack.properties
+# 2. Get your Slack webhook URL from https://api.slack.com/apps
+# 3. Paste the webhook URL below
+# 4. Set slack.enabled=true
+# 5. Restart the server
+#
+# To get a webhook URL:
+# 1. Go to https://api.slack.com/apps
+# 2. Create a new app or select existing
+# 3. Enable "Incoming Webhooks"
+# 4. Add webhook to workspace
+# 5. Copy the webhook URL and paste below
+#
+# Example: https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXX
+
+# Slack Webhook URL (REQUIRED)
+slack.webhook.url=YOUR_WEBHOOK_URL_HERE
+
+# Enable/Disable Slack notifications (true/false)
+slack.enabled=false
+
+# Notification Settings - Enable/Disable specific notifications
+slack.notify.roster.generated=true
+slack.notify.leave.request=true
+slack.notify.leave.status=true
+slack.notify.user.created=true
+slack.notify.team.created=true
+slack.notify.daily.summary=false
+
+# Daily Summary Time (24-hour format, e.g., 09:00)
+slack.daily.summary.time=09:00

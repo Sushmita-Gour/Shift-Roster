@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Test</title>
+</head>
+<body>
+    <h1>Button Test Page</h1>
+    <button id="testBtn1">Test Holiday List</button>
+    <button id="testBtn2">Test My Shifts</button>
+    
+    <div id="result"></div>
+    
+    <script src="/js/holiday.js?v=2"></script>
+    <script src="/js/roster.js?v=4"></script>
+    <script>
+    window.addEventListener('load', function() {
+        document.getElementById('result').innerHTML = '<p>Functions loaded:</p>' +
+            '<p>showHolidayListModal: ' + (typeof showHolidayListModal) + '</p>' +
+            '<p>loadMyShifts: ' + (typeof loadMyShifts) + '</p>';
+        
+        document.getElementById('testBtn1').onclick = function() {
+            if (typeof showHolidayListModal === 'function') {
+                alert('Holiday function exists!');
+                showHolidayListModal();
+            } else {
+                alert('Holiday function NOT found');
+            }
+        };
+        
+        document.getElementById('testBtn2').onclick = function() {
+            if (typeof loadMyShifts === 'function') {
+                alert('MyShifts function exists!');
+            } else {
+                alert('MyShifts function NOT found');
+            }
+        };
+    });
+    </script>
+</body>
+</html>

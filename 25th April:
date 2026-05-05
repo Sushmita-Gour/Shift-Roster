@@ -1,0 +1,165 @@
+25th April:
+
+
+
+
+====> Text of this message is in /etc/motd <====
+$ sudo -i -u engsmd
+Password: 
+
+*** Executing in PRODUCTION environment ***
+
+[YOU HAVE NEW MAIL]
+Terminal type = xterm-256color
+DISPLAY is sushgour pts/34 Apr 24 23:58.btv.ibm.com:0.
+
+engsmd@isdwprodapp02:/apps/engsmd
+$ cd /dmiw/data/csm/loaded/
+
+engsmd@isdwprodapp02:/dmiw/data/csm/loaded
+$ ls -l NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log.gz
+ls: 0653-341 The file NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log.gz does not exist.
+
+engsmd@isdwprodapp02:/dmiw/data/csm/loaded
+$ cd ..
+
+engsmd@isdwprodapp02:/dmiw/data/csm
+$ cd readytoload
+
+engsmd@isdwprodapp02:/dmiw/data/csm/readytoload
+$ ls -l NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log.gz
+ls: 0653-341 The file NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log.gz does not exist.
+
+engsmd@isdwprodapp02:/dmiw/data/csm/readytoload
+$ ls -l NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log
+ls: 0653-341 The file NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log does not exist.
+
+engsmd@isdwprodapp02:/dmiw/data/csm/readytoload
+$ cd ..
+
+engsmd@isdwprodapp02:/dmiw/data/csm
+$ cd ..
+
+engsmd@isdwprodapp02:/dmiw/data
+$ cd ess
+
+engsmd@isdwprodapp02:/dmiw/data/ess
+$ cd aborted
+
+engsmd@isdwprodapp02:/dmiw/data/ess/aborted
+$ ls -l
+total 528
+-rw-r--r--    1 tcidb    tciadmin       6130 Apr 24 20:18 15117341464722.5_1_9_2.0305449.CH.ETH_Zuerich.autoGroup_1.gat_daily.g_daily.ess.20260425020009634.cl0.ess.callhome.json.gz
+drwxrwxr-x    2 engsmd   enggroup     262144 Apr 23 21:18 archive
+
+engsmd@isdwprodapp02:/dmiw/data/ess/aborted
+$ mv *.gz /dmiw/data/ess/waiting/
+
+engsmd@isdwprodapp02:/dmiw/data/ess/aborted
+$ ls -l
+total 512
+drwxrwxr-x    2 engsmd   enggroup     262144 Apr 23 21:18 archive
+
+engsmd@isdwprodapp02:/dmiw/data/ess/aborted
+$ cd ..
+
+engsmd@isdwprodapp02:/dmiw/data/ess
+$ cd ..
+
+engsmd@isdwprodapp02:/dmiw/data
+$ cd hmc_analytics
+
+engsmd@isdwprodapp02:/dmiw/data/hmc_analytics
+$ cd aborted
+
+engsmd@isdwprodapp02:/dmiw/data/hmc_analytics/aborted
+$ ls -l
+total 144
+-rw-rw-r--    1 tcidb    tciadmin      29895 Apr 24 22:54 HMC_SE_ANALYTICS~9175~ME1~CBAA8~20260424145741341.ZIP.gz
+-rw-rw-r--    1 tcidb    tciadmin      30313 Apr 24 23:43 HMC_SE_ANALYTICS~9175~ME1~CD668~20260424154344535.ZIP.gz
+drwxrwxr-x    2 engsmd   enggroup       8192 Apr 24 02:44 archive
+
+engsmd@isdwprodapp02:/dmiw/data/hmc_analytics/aborted
+$ mv *.gz /dmiw/data/hmc_analytics/waiting/
+
+engsmd@isdwprodapp02:/dmiw/data/hmc_analytics/aborted
+$ ls -l
+total 16
+drwxrwxr-x    2 engsmd   enggroup       8192 Apr 24 02:44 archive
+
+engsmd@isdwprodapp02:/dmiw/data/hmc_analytics/aborted
+$ cd ..
+You have mail in /usr/spool/mail/engsmd
+
+engsmd@isdwprodapp02:/dmiw/data/hmc_analytics
+$ cd ..
+
+engsmd@isdwprodapp02:/dmiw/data
+$ cd ssd_drive
+
+engsmd@isdwprodapp02:/dmiw/data/ssd_drive
+$ cd loaded
+
+engsmd@isdwprodapp02:/dmiw/data/ssd_drive/loaded
+$ ls -l SMARTCTL~3931~A01~CC2A8~20260424122558505.JSON.gz
+-rw-r--r--    1 tcidb    tciadmin       2148 Apr 24 20:13 SMARTCTL~3931~A01~CC2A8~20260424122558505.JSON.gz
+
+engsmd@isdwprodapp02:/dmiw/data/ssd_drive/loaded
+$ mv SMARTCTL~3931~A01~CC2A8~20260424122558505.JSON.gz /dmiw/data/ssd_drive/waiting/
+
+engsmd@isdwprodapp02:/dmiw/data/ssd_drive/loaded
+$ ls -l SMARTCTL~3931~A01~CC2A8~20260424122558505.JSON.gz                           
+ls: 0653-341 The file SMARTCTL~3931~A01~CC2A8~20260424122558505.JSON.gz does not exist.
+
+engsmd@isdwprodapp02:/dmiw/data/ssd_drive/loaded
+$ 
+
+
+
+
+engsmd@isdwprodapp02:/dmiw/data/io_telemetry/loaded
+$ ls -l IO_TELEMETRY~9175~ME1~CFE38~20260424115204713.ZIP.gz
+-rw-rw-r--    1 tcidb    tciadmin        335 Apr 24 19:13 IO_TELEMETRY~9175~ME1~CFE38~20260424115204713.ZIP.gz
+
+engsmd@isdwprodapp02:/dmiw/data/io_telemetry/loaded
+$ mv IO_TELEMETRY~9175~ME1~CFE38~20260424115204713.ZIP.gz /dmiw/data/io_telemetry/waiting/
+
+engsmd@isdwprodapp02:/dmiw/data/io_telemetry/loaded
+$ ls -l IO_TELEMETRY~9175~ME1~CFE38~20260424115204713.ZIP.gz                              
+ls: 0653-341 The file IO_TELEMETRY~9175~ME1~CFE38~20260424115204713.ZIP.gz does not exist.
+
+engsmd@isdwprodapp02:/dmiw/data/io_telemetry/loaded
+$ cd ..
+
+engsmd@isdwprodapp02:/dmiw/data/io_telemetry
+$ cd ..
+
+engsmd@isdwprodapp02:/dmiw/data
+$ cd csm
+
+engsmd@isdwprodapp02:/dmiw/data/csm
+$ cd loaded
+
+engsmd@isdwprodapp02:/dmiw/data/csm/loaded
+$ ls -l NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log
+ls: 0653-341 The file NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log does not exist.
+
+engsmd@isdwprodapp02:/dmiw/data/csm/loaded
+$ ls -l NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log.gz
+-rw-r--r--    1 engmsc   enggroup     185952 Apr 24 22:12 NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log.gz
+
+engsmd@isdwprodapp02:/dmiw/data/csm/loaded
+$ mv NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log.gz /dmiw/data/csm/waiting/
+
+engsmd@isdwprodapp02:/dmiw/data/csm/loaded
+$ ls -l NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log.gz                     
+ls: 0653-341 The file NICLIENTS~HB~20260424231901000318~5341A0578V1430.Optum.26.null.260424221237.cl9.heartb.zip.log.gz does not exist.
+
+engsmd@isdwprodapp02:/dmiw/data/csm/loaded
+$ 
+
+
+mtduf9~ZAWFH00000~SWJ1~FZAWF-08~00P03TE321~260424222318~TEDS.gz
+
+   mtduf9~ZAWFH00000~SWJ1~FZAWF-08~00P03TE321~260424222318~TEDS.gz
+   mtduf9~ZAWFH00000~SWJ1~FZAWF-08~00P03TE321~260424222318~TEDS.gz

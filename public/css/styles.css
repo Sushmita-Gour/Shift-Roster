@@ -1,0 +1,999 @@
+/* TSE Roster Management System - IBM Carbon Design System Inspired */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* IBM Carbon Color Palette */
+    --ibm-blue-60: #0f62fe;
+    --ibm-blue-70: #0043ce;
+    --ibm-blue-80: #002d9c;
+    --ibm-blue-90: #001d6c;
+    --ibm-blue-10: #edf5ff;
+    --ibm-blue-20: #d0e2ff;
+    
+    --ibm-gray-10: #f4f4f4;
+    --ibm-gray-20: #e0e0e0;
+    --ibm-gray-30: #c6c6c6;
+    --ibm-gray-50: #8d8d8d;
+    --ibm-gray-70: #525252;
+    --ibm-gray-80: #393939;
+    --ibm-gray-90: #262626;
+    --ibm-gray-100: #161616;
+    
+    --ibm-green-60: #24a148;
+    --ibm-green-70: #198038;
+    --ibm-red-60: #da1e28;
+    --ibm-red-70: #a2191f;
+    --ibm-yellow-30: #f1c21b;
+    --ibm-yellow-40: #d2a106;
+    --ibm-purple-60: #8a3ffc;
+    --ibm-purple-70: #6929c4;
+    
+    /* Semantic Colors */
+    --primary: var(--ibm-blue-60);
+    --primary-hover: var(--ibm-blue-70);
+    --primary-active: var(--ibm-blue-80);
+    --success: var(--ibm-green-60);
+    --danger: var(--ibm-red-60);
+    --warning: var(--ibm-yellow-30);
+    --info: var(--ibm-blue-60);
+    
+    /* UI Colors */
+    --ui-background: #ffffff;
+    --ui-01: var(--ibm-gray-10);
+    --ui-02: #ffffff;
+    --ui-03: var(--ibm-gray-20);
+    --ui-04: var(--ibm-gray-30);
+    --ui-05: var(--ibm-gray-100);
+    
+    /* Text Colors */
+    --text-primary: var(--ibm-gray-100);
+    --text-secondary: var(--ibm-gray-70);
+    --text-placeholder: var(--ibm-gray-50);
+    --text-on-color: #ffffff;
+    --text-error: var(--ibm-red-60);
+    
+    /* Border & Divider */
+    --border-subtle: var(--ibm-gray-20);
+    --border-strong: var(--ibm-gray-50);
+    
+    /* Spacing (IBM Carbon uses 8px base) */
+    --spacing-01: 0.125rem;  /* 2px */
+    --spacing-02: 0.25rem;   /* 4px */
+    --spacing-03: 0.5rem;    /* 8px */
+    --spacing-04: 0.75rem;   /* 12px */
+    --spacing-05: 1rem;      /* 16px */
+    --spacing-06: 1.5rem;    /* 24px */
+    --spacing-07: 2rem;      /* 32px */
+    --spacing-08: 2.5rem;    /* 40px */
+    --spacing-09: 3rem;      /* 48px */
+    
+    /* Shadows */
+    --shadow-01: 0 1px 2px rgba(0, 0, 0, 0.1);
+    --shadow-02: 0 2px 6px rgba(0, 0, 0, 0.15);
+    --shadow-03: 0 4px 12px rgba(0, 0, 0, 0.15);
+    
+    /* Typography */
+    --font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Menlo', 'Courier New', monospace;
+}
+
+/* IBM Plex Sans Font Import */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+body {
+    font-family: var(--font-family);
+    background: var(--ui-01);
+    min-height: 100vh;
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0;
+    background: var(--ui-background);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header - IBM Style */
+header {
+    background: var(--ibm-gray-100);
+    color: var(--text-on-color);
+    padding: 0 var(--spacing-06);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--ibm-gray-80);
+}
+
+header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.16px;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-03);
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-05);
+}
+
+header #currentDateTime {
+    font-size: 12px;
+    color: var(--ibm-gray-30);
+    font-weight: 400;
+}
+
+/* Profile Dropdown - IBM Carbon Style */
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-btn {
+    background: transparent;
+    border: 1px solid var(--ibm-gray-70);
+    color: var(--text-on-color);
+    padding: var(--spacing-02) var(--spacing-05);
+    height: 32px;
+    border-radius: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-03);
+    font-size: 14px;
+    font-weight: 400;
+    transition: background 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.profile-btn:hover {
+    background: var(--ibm-gray-80);
+}
+
+.profile-btn:active {
+    background: var(--ibm-gray-70);
+}
+
+.profile-icon {
+    font-size: 16px;
+}
+
+.dropdown-arrow {
+    font-size: 10px;
+    transition: transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    background: var(--ui-02);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-03);
+    min-width: 280px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    z-index: 9000;
+}
+
+.profile-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-menu-header {
+    padding: var(--spacing-05);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-04);
+    background: var(--ui-01);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--text-on-color);
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-01);
+    color: var(--text-primary);
+}
+
+.profile-role {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.profile-menu-divider {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 0;
+}
+
+.profile-menu-section {
+    padding: var(--spacing-02) 0;
+}
+
+.profile-menu-title {
+    padding: var(--spacing-03) var(--spacing-05);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.32px;
+}
+
+.profile-menu-item {
+    width: 100%;
+    padding: var(--spacing-04) var(--spacing-05);
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-04);
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: background 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    font-family: var(--font-family);
+}
+
+.profile-menu-item:hover {
+    background: var(--ui-01);
+}
+
+.profile-menu-item .menu-icon {
+    font-size: 16px;
+    width: 16px;
+    text-align: center;
+}
+
+.profile-menu-item.logout-item {
+    color: var(--danger);
+    font-weight: 400;
+}
+
+.profile-menu-item.logout-item:hover {
+    background: rgba(218, 30, 40, 0.1);
+}
+
+/* Privacy Dropdown */
+.privacy-dropdown-toggle {
+    width: 100%;
+    padding: var(--spacing-03) var(--spacing-05);
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-04);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.32px;
+    transition: background 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    font-family: var(--font-family);
+}
+
+.privacy-dropdown-toggle:hover {
+    background: var(--ui-01);
+}
+
+.privacy-dropdown-toggle .dropdown-arrow {
+    margin-left: auto;
+    font-size: 10px;
+    transition: transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.privacy-dropdown-content {
+    display: none;
+    background: var(--ui-01);
+}
+
+.privacy-sub-item {
+    padding-left: var(--spacing-09) !important;
+    font-size: 14px;
+}
+
+/* Navigation Tabs - IBM Carbon Style */
+.tabs {
+    display: flex;
+    background: var(--ui-background);
+    padding: 0;
+    gap: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    overflow-x: auto;
+}
+
+.tab-btn {
+    padding: 0 var(--spacing-05);
+    height: 48px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    transition: all 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    white-space: nowrap;
+    font-family: var(--font-family);
+}
+
+.tab-btn:hover {
+    background: var(--ui-01);
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    background: transparent;
+    color: var(--text-primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-06);
+    background: var(--ui-01);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Controls Panel - IBM Carbon Style */
+.controls-panel {
+    background: var(--ui-background);
+    padding: var(--spacing-06);
+    margin-bottom: var(--spacing-05);
+    border: 1px solid var(--border-subtle);
+}
+
+.controls-panel h3 {
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-05);
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.control-group, .form-group {
+    display: flex;
+    gap: var(--spacing-04);
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.form-group {
+    margin-bottom: var(--spacing-05);
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-02);
+    flex: 1;
+    min-width: 200px;
+}
+
+.form-field label {
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-size: 12px;
+    letter-spacing: 0.32px;
+}
+
+/* IBM Carbon Input Fields */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="month"],
+select,
+textarea {
+    padding: 0 var(--spacing-05);
+    height: 40px;
+    border: none;
+    border-bottom: 1px solid var(--ibm-gray-50);
+    background: var(--ui-01);
+    font-size: 14px;
+    font-family: var(--font-family);
+    color: var(--text-primary);
+    transition: all 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    outline: none;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    background: var(--ui-02);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+input:disabled,
+select:disabled {
+    border-bottom-color: transparent;
+    background: var(--ui-01);
+    color: var(--text-placeholder);
+    cursor: not-allowed;
+}
+
+/* IBM Carbon Buttons */
+.btn {
+    padding: 0 var(--spacing-05);
+    height: 48px;
+    border: none;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-03);
+    font-family: var(--font-family);
+    letter-spacing: 0.16px;
+    max-width: 320px;
+}
+
+.btn:hover {
+    box-shadow: none;
+}
+
+.btn:active {
+    transform: none;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--text-on-color);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-primary:active {
+    background: var(--primary-active);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--text-on-color);
+}
+
+.btn-success:hover {
+    background: var(--ibm-green-70);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: var(--text-on-color);
+}
+
+.btn-danger:hover {
+    background: var(--ibm-red-70);
+}
+
+.btn-info {
+    background: var(--info);
+    color: var(--text-on-color);
+}
+
+.btn-info:hover {
+    background: var(--primary-hover);
+}
+
+.btn-warning {
+    background: var(--warning);
+    color: var(--ibm-gray-100);
+}
+
+.btn-warning:hover {
+    background: var(--ibm-yellow-40);
+}
+
+.btn-secondary {
+    background: var(--ibm-gray-80);
+    color: var(--text-on-color);
+}
+
+.btn-secondary:hover {
+    background: var(--ibm-gray-70);
+}
+
+.btn-small {
+    height: 32px;
+    padding: 0 var(--spacing-04);
+    font-size: 12px;
+}
+
+/* Data Tables - IBM Carbon Style */
+.data-container {
+    background: var(--ui-background);
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+}
+
+.data-container h3 {
+    color: var(--text-primary);
+    padding: var(--spacing-05);
+    font-size: 20px;
+    font-weight: 400;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--ui-background);
+}
+
+.data-table thead {
+    background: var(--ui-01);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.data-table th {
+    padding: var(--spacing-05);
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.32px;
+    color: var(--text-primary);
+}
+
+.data-table td {
+    padding: var(--spacing-05);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.data-table tbody tr {
+    transition: background 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.data-table tbody tr:hover {
+    background: var(--ui-01);
+}
+
+/* Roster Table - IBM Carbon Style */
+.roster-container {
+    background: var(--ui-background);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+}
+
+.roster-header {
+    background: var(--ui-01);
+    color: var(--text-primary);
+    padding: var(--spacing-05);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.roster-header h3 {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.roster-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.roster-table thead {
+    background: var(--ui-01);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.roster-table th {
+    padding: var(--spacing-03);
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid var(--border-subtle);
+    background: var(--ibm-gray-90);
+    color: var(--text-on-color);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.32px;
+}
+
+.roster-table td {
+    padding: var(--spacing-03);
+    text-align: center;
+    border: 1px solid var(--border-subtle);
+}
+
+.team-cell {
+    background: var(--ui-01);
+    font-weight: 600;
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.member-cell {
+    background: var(--ui-background);
+    font-weight: 400;
+    text-align: left;
+    padding-left: var(--spacing-05);
+}
+
+.shift-cell {
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    min-width: 40px;
+    font-family: var(--font-mono);
+}
+
+.shift-cell:hover {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+    z-index: 5;
+}
+
+.shift-cell.empty {
+    color: var(--text-placeholder);
+    font-weight: 400;
+}
+
+/* Shift Legend - IBM Carbon Style */
+.shift-legend {
+    margin-top: var(--spacing-05);
+    padding: var(--spacing-05);
+    background: var(--ui-background);
+    border: 1px solid var(--border-subtle);
+}
+
+.shift-legend h4 {
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-04);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.32px;
+}
+
+#shiftLegend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-04);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-04);
+    padding: var(--spacing-04);
+    background: var(--ui-01);
+    border: 1px solid var(--border-subtle);
+    transition: background 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.legend-item:hover {
+    background: var(--ui-02);
+}
+
+.legend-color {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+}
+
+.legend-item strong {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+}
+
+/* Modal - IBM Carbon Style */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(22, 22, 22, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex !important;
+}
+
+.modal-content {
+    background: var(--ui-background);
+    margin: 0;
+    padding: 0;
+    max-width: 600px;
+    min-width: 300px;
+    width: 90%;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    padding: var(--spacing-05);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-content h3 {
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.close {
+    color: var(--text-secondary);
+    font-size: 24px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    background: none;
+    border: none;
+    padding: var(--spacing-02);
+}
+
+.close:hover {
+    color: var(--text-primary);
+}
+
+.shift-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1px;
+    background: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+}
+
+.shift-option {
+    padding: var(--spacing-06);
+    cursor: pointer;
+    text-align: center;
+    transition: all 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    background: var(--ui-background);
+}
+
+.shift-option:hover {
+    background: var(--ui-01);
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+    z-index: 1;
+}
+
+.shift-option-code {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-02);
+    font-family: var(--font-mono);
+}
+
+.shift-option-name {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+/* Toast Notification - IBM Carbon Style */
+.toast {
+    position: fixed;
+    bottom: var(--spacing-06);
+    right: var(--spacing-06);
+    padding: var(--spacing-05);
+    color: var(--text-on-color);
+    font-weight: 400;
+    z-index: 9000;
+    display: none;
+    min-width: 288px;
+    max-width: 432px;
+    border-left: 3px solid;
+}
+
+.toast.success {
+    background: var(--ibm-green-70);
+    border-left-color: var(--ibm-green-60);
+}
+
+.toast.error {
+    background: var(--ibm-red-70);
+    border-left-color: var(--ibm-red-60);
+}
+
+.toast.warning {
+    background: var(--ibm-gray-80);
+    border-left-color: var(--warning);
+    color: var(--text-on-color);
+}
+
+.toast.info {
+    background: var(--ibm-blue-70);
+    border-left-color: var(--ibm-blue-60);
+}
+
+/* Status Badges - IBM Carbon Style */
+.status-badge {
+    padding: 0 var(--spacing-03);
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: capitalize;
+    letter-spacing: 0.32px;
+}
+
+.status-approved {
+    background: var(--ibm-green-60);
+    color: var(--text-on-color);
+}
+
+.status-pending {
+    background: var(--warning);
+    color: var(--ibm-gray-100);
+}
+
+.status-rejected {
+    background: var(--danger);
+    color: var(--text-on-color);
+}
+
+/* Filter Group */
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-04);
+    margin-bottom: var(--spacing-05);
+    padding: var(--spacing-05);
+    background: var(--ui-01);
+    border: 1px solid var(--border-subtle);
+}
+
+.filter-group label {
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* Info Message */
+.info-message {
+    background: var(--ibm-blue-10);
+    padding: var(--spacing-05);
+    border-left: 3px solid var(--primary);
+    margin-bottom: var(--spacing-05);
+    color: var(--text-primary);
+}
+
+/* Holiday Highlighting */
+.holiday-header {
+    background: var(--warning) !important;
+    color: var(--ibm-gray-100) !important;
+}
+
+.holiday-cell {
+    border: 2px solid var(--warning) !important;
+    background: rgba(241, 194, 27, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header {
+        height: auto;
+        padding: var(--spacing-04);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-03);
+    }
+    
+    .tabs {
+        overflow-x: scroll;
+    }
+    
+    .tab-content {
+        padding: var(--spacing-04);
+    }
+    
+    .controls-panel,
+    .data-container {
+        padding: var(--spacing-04);
+    }
+    
+    .control-group,
+    .form-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* Scrollbar - IBM Carbon Style */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ui-01);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ibm-gray-50);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ibm-gray-70);
+}
+
+/* Focus Visible for Accessibility */
+*:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Made with Bob - IBM Carbon Design System Inspired */
+
+/* Made with Bob */

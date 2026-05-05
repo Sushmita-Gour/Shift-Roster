@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>TSE Roster Management System</title>
+    <link rel="stylesheet" href="/css/styles-new.css">
+</head>
+<body>
+    <script>
+    // Check authentication on page load
+    window.addEventListener('DOMContentLoaded', function() {
+        const sessionId = localStorage.getItem('sessionId');
+        if (!sessionId) {
+            window.location.href = '/login.html';
+            return;
+        }
+        
+        // Validate session
+        fetch('/api/validate-session', {
+            headers: { 'X-Session-ID': sessionId }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (!data.valid) {
+                localStorage.clear();
+                window.location.href = '/login.html';
+            } else {
+                // Store user info
+                localStorage.setItem('userId', data.userId);
+                localStorage.setItem('role', data.role);
+                localStorage.setItem('username', data.username);
+                localStorage.setItem('fullName', data.fullName);
+                localStorage.setItem('teamId', data.teamId || '');
+                
+                // Initialize UI based on role
+                initializeRoleBasedUI(data.role);
+            }
+        })
+        .catch(() => {
+            localStorage.clear();
+            window.location.href = '/login.html';
+        });
+    });
+
+    function togglePrivacyDropdown(event) {
+        event.stopPropagation();
+        const dropdown = document.getElementById('privacyDropdown');
+        const arrow = event.currentTarget.querySelector('.dropdown-arrow');
+        
+        if (dropdown.style.display === 'block') {
+            dropdown.style.display = 'none';
+            arrow.style.transform = 'rotate(0deg)';
+        } else {
+            dropdown.style.display = 'block';
+            arrow.style.transform = 'rotate(180deg)';
+        }
+    }
+    
+    function initializeRoleBasedUI(role) {
+        const isAdmin = (role === 'admin');
+        
+        // Show/hide elements based on role
+        document.querySelectorAll('.admin-only').forEach(el => {
+            el.style.display = isAdmin ? '' : 'none';
+        });
+        
+        document.querySelectorAll('.user-only').forEach(el => {
+            el.style.display = isAdmin ? 'none' : '';
+        });
+        
+        document.querySelectorAll('.user-readonly').forEach(el => {
+            if (!isAdmin) {
+                el.disabled = true;
+                el.style.opacity = '0.5';
+                el.style.cursor = 'not-allowed';
+            }
+        });
+        
+        // Update header with user info
+        const fullName = localStorage.getItem('fullName');
+        const username = localStorage.getItem('username');
+        const roleText = role === 'admin' ? 'Administrator' : 'User';
+        const roleIcon = role === 'admin' ? '👑' : '👤';
+        
+        const userInfo = document.getElementById('currentUser');
+        if (userInfo) {
+            userInfo.textContent = fullName;
+        }
+        
+        // Update profile menu
+        const profileName = document.getElementById('profileName');
+        const profileRole = document.getElementById('profileRole');
+        if (profileName) profileName.textContent = fullName;
+        if (profileRole) profileRole.textContent = `${roleIcon} ${roleText}`;
+    }
+    
+    function toggleProfileMenu() {
+        const menu = document.getElementById('profileMenu');
+        menu.classList.toggle('show');
+    }
+    
+    // Close profile menu when clicking outside
+    window.addEventListener('click', function(event) {
+        if (!event.target.closest('.profile-dropdown')) {
+            const menu = document.getElementById('profileMenu');
+            if (menu && menu.classList.contains('show')) {
+                menu.classList.remove('show');
+            }
+        }
+    });
+
+    function logout() {
+        const sessionId = localStorage.getItem('sessionId');
+        fetch('/api/logout', {
+            method: 'POST',
+            headers: { 'X-Session-ID': sessionId }
+        }).finally(() => {
+            localStorage.clear();
+            window.location.href = '/login.html';
+        });
+    }
+    </script>
+    
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🗓️ TSE Roster Management System</h1>
+            <div class="header-info">
+                <span id="currentDateTime"></span>
+                <div class="profile-dropdown">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <span class="profile-icon">👤</span>
+                        <span id="currentUser"></span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div id="profileMenu" class="profile-menu">
+                        <div class="profile-menu-header">
+                            <div class="profile-avatar">👤</div>
+                            <div class="profile-details">
+                                <div class="profile-name" id="profileName"></div>
+                                <div class="profile-role" id="profileRole"></div>
+                            </div>
+                        </div>
+                        <div class="profile-menu-divider"></div>
+                        <div class="profile-menu-section">
+                            <button class="profile-menu-title privacy-dropdown-toggle" onclick="togglePrivacyDropdown(event)">
+                                <span class="menu-icon">🔒</span>
+                                Privacy
+                                <span class="dropdown-arrow">▼</span>
+                            </button>
+                            <div class="privacy-dropdown-content" id="privacyDropdown">
+                                <button class="profile-menu-item privacy-sub-item" onclick="showChangePasswordModal(); toggleProfileMenu();">
+                                    <span class="menu-icon">🔑</span>
+                                    Change Password
+                                </button>
+                            </div>
+                        </div>
+                        <div class="profile-menu-divider"></div>
+                        <button class="profile-menu-item logout-item" onclick="logout()">
+                            <span class="menu-icon">🚪</span>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="roster">📅 Roster</button>
+            <button class="tab-btn" data-tab="teams">👥 Teams</button>
+            <button class="tab-btn" data-tab="members">👤 Members</button>
+            <button class="tab-btn" data-tab="leaves">🏖️ Leaves</button>
+            <button class="tab-btn admin-only" data-tab="users">👨‍💼 Users</button>
+        </nav>
+
+        <!-- Roster Tab -->
+        <div id="roster-tab" class="tab-content active">
+            <div class="controls-panel">
+                <div class="control-group">
+                    <span id="rosterTeamSelector">
+                        <label for="rosterTeam">Select Team:</label>
+                        <select id="rosterTeam">
+                            <option value="">All Teams</option>
+                        </select>
+                    </span>
+                    <label for="rosterMonth">Select Month:</label>
+                    <input type="month" id="rosterMonth" />
+                    <label for="rosterHolidayCountry">Show Holidays:</label>
+                    <select id="rosterHolidayCountry" onchange="loadRoster()">
+                        <option value="">None</option>
+                        <option value="us">🇺🇸 United States</option>
+                        <option value="bromont">🇨🇦 Canada - Bromont</option>
+                        <option value="india">🇮🇳 India</option>
+                        <option value="brazil">🇧🇷 Brazil</option>
+                        <option value="vietnam">🇻🇳 Vietnam</option>
+                        <option value="mexico">🇲🇽 Mexico</option>
+                        <option value="ireland">🇮🇪 Ireland</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="loadRoster()">Load Roster</button>
+                    <button class="btn btn-info" id="myShiftsBtn">👤 Your Shifts</button>
+                    <button class="btn btn-warning" onclick="window.location.href='/holiday-list-working.html'">🎉 Holiday List</button>
+                    <button class="btn btn-success admin-only" onclick="generateRoster()">🤖 Auto Generate</button>
+                    <button class="btn btn-info admin-only" onclick="openWeeklyAssignmentModal()">📅 Weekly Assignment</button>
+                    <button class="btn btn-danger admin-only" onclick="deleteRoster()">🗑️ Delete Roster</button>
+                </div>
+                
+                <div class="shift-legend">
+                    <h4>Shift Legend:</h4>
+                    <div id="shiftLegend"></div>
+                </div>
+            </div>
+
+            <div class="roster-container">
+                <div class="roster-header">
+                    <h3 id="rosterTitle">Roster for <span id="rosterMonthDisplay"></span></h3>
+                </div>
+                <div class="table-wrapper">
+                    <table id="rosterTable" class="roster-table">
+                        <thead id="rosterTableHead"></thead>
+                        <tbody id="rosterTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teams Tab -->
+        <div id="teams-tab" class="tab-content">
+            <div class="controls-panel" id="addTeamPanel">
+                <h3>Add New Team</h3>
+                <div class="form-group">
+                    <input type="text" id="teamName" placeholder="Team Name" />
+                    <input type="text" id="teamDescription" placeholder="Description (optional)" />
+                    <button class="btn btn-primary" onclick="addTeam()">➕ Add Team</button>
+                </div>
+            </div>
+
+            <div class="data-container">
+                <h3>Existing Teams</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Team Name</th>
+                            <th>Description</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teamsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Members Tab -->
+        <div id="members-tab" class="tab-content">
+            <div class="controls-panel">
+                <div class="info-message" style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <strong>ℹ️ Note:</strong> Members are automatically created when you add users in the <strong>Users</strong> tab.
+                    All members must have login accounts.
+                </div>
+            </div>
+
+            <div class="data-container">
+                <h3>Team Members</h3>
+                <div class="filter-group" id="memberFilterGroup">
+                    <label>Filter by Team:</label>
+                    <select id="filterTeam" onchange="loadMembers()">
+                        <option value="">All Teams</option>
+                    </select>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Team</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody id="membersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Leaves Tab -->
+        <div id="leaves-tab" class="tab-content">
+            <div class="controls-panel">
+                <h3>Update Leave Plans</h3>
+                <div class="form-group">
+                    <select id="leaveMember">
+                        <option value="">Select Member</option>
+                    </select>
+                    <input type="date" id="leaveStartDate" placeholder="Start Date" />
+                    <input type="date" id="leaveEndDate" placeholder="End Date" />
+                    <input type="text" id="leaveReason" placeholder="Reason (optional)" />
+                    <button class="btn btn-primary" onclick="requestLeave()">📝 Update Leave Plan</button>
+                </div>
+            </div>
+
+            <div class="data-container">
+                <h3>Leave Plans</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Team</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Reason</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leavesTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Users Tab (Admin Only) -->
+        <div id="users-tab" class="tab-content">
+            <div class="controls-panel">
+                <h3>Create New User</h3>
+                <div class="form-group">
+                    <input type="text" id="newUsername" placeholder="Username" required />
+                    <input type="password" id="newPassword" placeholder="Password" required />
+                    <input type="text" id="newFullName" placeholder="Full Name" required />
+                    <input type="email" id="newEmail" placeholder="Email (optional)" />
+                    <input type="tel" id="newUserPhone" placeholder="Mobile Number" required />
+                    <select id="newUserTeam">
+                        <option value="">Select Team</option>
+                    </select>
+                    <select id="newUserRole">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="createUser()">➕ Create User</button>
+                </div>
+            </div>
+
+            <div class="data-container">
+                <h3>System Users</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Mobile Number</th>
+                            <th>Team</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Modal for Shift Assignment -->
+        <div id="shiftModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeShiftModal()">&times;</span>
+                <h3>Assign Shift</h3>
+                <div id="shiftModalBody"></div>
+            </div>
+        </div>
+
+        <!-- Modal for Weekly Assignment -->
+        <div id="weeklyModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeWeeklyModal()">&times;</span>
+                <h3>📅 Weekly Shift Assignment</h3>
+                <div id="weeklyModalBody">
+                    <div class="form-group">
+                        <label for="weeklyMember">Select Member:</label>
+                        <select id="weeklyMember" class="form-control">
+                            <option value="">-- Select Member --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weeklyShift">Select Shift:</label>
+                        <select id="weeklyShift" class="form-control">
+                            <option value="">-- Select Shift --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weeklyStartDate">Start Date:</label>
+                        <input type="date" id="weeklyStartDate" class="form-control" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weeklyEndDate">End Date:</label>
+                        <input type="date" id="weeklyEndDate" class="form-control" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="weekdaysOnly" checked />
+                            Weekdays Only (Monday - Friday)
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-primary" onclick="assignWeeklyShift()">✅ Assign Shifts</button>
+                        <button class="btn btn-secondary" onclick="closeWeeklyModal()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Change Password -->
+        <div id="changePasswordModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeChangePasswordModal()">&times;</span>
+                <h3>🔒 Change Password</h3>
+                <div class="form-group">
+                    <label for="changeCurrentPassword">Current Password:</label>
+                    <input type="password" id="changeCurrentPassword" placeholder="Enter current password" required>
+                </div>
+                <div class="form-group">
+                    <label for="changeNewPassword">New Password:</label>
+                    <input type="password" id="changeNewPassword" placeholder="Enter new password" required>
+                </div>
+                <div class="form-group">
+                    <label for="changeConfirmPassword">Confirm New Password:</label>
+                    <input type="password" id="changeConfirmPassword" placeholder="Confirm new password" required>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="changePassword()">✅ Change Password</button>
+                    <button class="btn btn-secondary" onclick="closeChangePasswordModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Edit User -->
+        <div id="editUserModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeEditUserModal()">&times;</span>
+                <h3>✏️ Edit User</h3>
+                <input type="hidden" id="editUserId">
+                <div class="form-group">
+                    <label for="editUsername">Username:</label>
+                    <input type="text" id="editUsername" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <label for="editFullName">Full Name:</label>
+                    <input type="text" id="editFullName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email:</label>
+                    <input type="email" id="editEmail" placeholder="Email (optional)">
+                </div>
+                <div class="form-group">
+                    <label for="editPhone">Mobile Number:</label>
+                    <input type="tel" id="editPhone" placeholder="Mobile Number (optional)">
+                </div>
+                <div class="form-group">
+                    <label for="editUserTeam">Team:</label>
+                    <select id="editUserTeam">
+                        <option value="">Select Team</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editUserRole">Role:</label>
+                    <select id="editUserRole">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="updateUser()">💾 Save Changes</button>
+                    <button class="btn btn-secondary" onclick="closeEditUserModal()">Cancel</button>
+                </div>
+            </div>
+
+        <!-- Modal for Edit Team -->
+        <div id="editTeamModal" class="modal">
+            <div class="modal-content" style="padding: 20px;">
+                <span class="close" onclick="closeEditTeamModal()">&times;</span>
+                <h3>✏️ Edit Team</h3>
+                <input type="hidden" id="editTeamId">
+                <div class="form-group">
+                    <label for="editTeamName">Team Name:</label>
+                    <input type="text" id="editTeamName" placeholder="Team Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTeamDescription">Description:</label>
+                    <input type="text" id="editTeamDescription" placeholder="Description (optional)">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="updateTeam()">💾 Save Changes</button>
+                    <button class="btn btn-secondary" onclick="closeEditTeamModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="/js/api.js?v=5"></script>
+    <script src="/js/holiday.js?v=20260425163938"></script>
+    <script src="/js/roster.js?v=9"></script>
+    <script src="/js/app.js?v=17"></script>
+    
+    <script>
+    // Attach event listeners after ALL scripts load
+    window.addEventListener('load', function() {
+        console.log('Attaching button event listeners...');
+        console.log('loadMyShifts available:', typeof loadMyShifts);
+        
+        // My Shifts button
+        const myShiftsBtn = document.getElementById('myShiftsBtn');
+        if (myShiftsBtn) {
+            myShiftsBtn.addEventListener('click', function() {
+                if (typeof loadMyShifts === 'function') {
+                    loadMyShifts();
+                } else {
+                    console.error('loadMyShifts function not found');
+                    alert('Please refresh the page and try again');
+                }
+            });
+        }
+        
+        // Holiday List button now opens in new window (no event listener needed)
+    });
+    </script>
+</body>
+</html>

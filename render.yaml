@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: shift-roster-app
+    env: java
+    buildCommand: javac -cp "lib/*" -d bin src/Main.java src/database/*.java src/models/*.java src/server/*.java src/utils/*.java
+    startCommand: java -cp "bin:lib/*" Main
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DB2_HOSTNAME
+        value: 37ce34cb-6ab9-40ad-ac74-34329e841b97-jptok.bt1ibm.db2.ibmappdomain.cloud
+      - key: DB2_PORT
+        value: 32640
+      - key: DB2_DATABASE
+        value: bludb
+      - key: DB2_USERNAME
+        value: ee247a53
+      - key: DB2_PASSWORD
+        value: hkkrTSp2JYAzkGJh
+    plan: free
+
+# Made with Bob

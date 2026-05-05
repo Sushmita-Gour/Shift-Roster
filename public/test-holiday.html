@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Holiday Test</title>
+</head>
+<body>
+    <h1>Holiday List Test</h1>
+    <button onclick="testHoliday()">Test Holiday Function</button>
+    <div id="result"></div>
+    
+    <script src="/js/app.js?v=3"></script>
+    <script>
+    function testHoliday() {
+        const result = document.getElementById('result');
+        if (typeof showHolidayListModal === 'function') {
+            result.innerHTML = '<p style="color: green;">✅ showHolidayListModal function exists!</p>';
+            result.innerHTML += '<p>Trying to call it...</p>';
+            try {
+                showHolidayListModal();
+                result.innerHTML += '<p style="color: green;">✅ Function called successfully!</p>';
+            } catch(e) {
+                result.innerHTML += '<p style="color: red;">❌ Error: ' + e.message + '</p>';
+            }
+        } else {
+            result.innerHTML = '<p style="color: red;">❌ showHolidayListModal function NOT found!</p>';
+            result.innerHTML += '<p>Available functions: ' + Object.keys(window).filter(k => k.includes('holiday')).join(', ') + '</p>';
+        }
+    }
+    </script>
+</body>
+</html>

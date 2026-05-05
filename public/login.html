@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TSE Roster Management System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        /* IBM Carbon Login Page Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+            background: #161616;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 600px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, #0f62fe 0%, #002d9c 100%);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+
+        .login-left h1 {
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            letter-spacing: 0;
+        }
+
+        .login-left p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .login-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .login-right {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #f4f4f4;
+        }
+
+        .login-box {
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .login-header {
+            margin-bottom: 2rem;
+        }
+
+        .login-header h2 {
+            font-size: 28px;
+            font-weight: 400;
+            color: #161616;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            font-size: 14px;
+            color: #525252;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-field label {
+            font-weight: 400;
+            color: #525252;
+            font-size: 12px;
+            letter-spacing: 0.32px;
+            text-transform: uppercase;
+        }
+
+        .form-field input {
+            padding: 0 1rem;
+            height: 40px;
+            border: none;
+            border-bottom: 1px solid #8d8d8d;
+            background: #f4f4f4;
+            font-size: 14px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            color: #161616;
+            transition: all 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+        }
+
+        .form-field input:hover {
+            background: #ffffff;
+        }
+
+        .form-field input:focus {
+            outline: 2px solid #0f62fe;
+            outline-offset: -2px;
+            background: #ffffff;
+        }
+
+        .login-btn {
+            padding: 0 1rem;
+            height: 48px;
+            background: #0f62fe;
+            color: white;
+            border: none;
+            font-size: 14px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+            font-family: 'IBM Plex Sans', sans-serif;
+            letter-spacing: 0.16px;
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            background: #0043ce;
+        }
+
+        .login-btn:active {
+            background: #002d9c;
+        }
+
+        .login-btn:disabled {
+            background: #c6c6c6;
+            color: #8d8d8d;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            color: #da1e28;
+            font-size: 14px;
+            padding: 0.75rem 1rem;
+            background: #fff1f1;
+            border-left: 3px solid #da1e28;
+            display: none;
+            margin-bottom: 1rem;
+        }
+
+        .login-footer {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            font-size: 12px;
+            color: #525252;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 100%;
+                min-height: 100vh;
+            }
+
+            .login-left {
+                padding: 2rem;
+                min-height: 200px;
+            }
+
+            .login-left h1 {
+                font-size: 24px;
+            }
+
+            .login-features {
+                display: none;
+            }
+
+            .login-right {
+                padding: 2rem;
+            }
+
+            .login-header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <h1>🗓️ TSE Roster Management System</h1>
+            <p>Streamline your team scheduling with our professional roster management solution. Built with IBM Carbon Design System for enterprise-grade reliability.</p>
+            <div class="login-features">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Automated shift scheduling</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Team collaboration tools</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Leave management</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Holiday tracking</span>
+                </div>
+            </div>
+        </div>
+        <div class="login-right">
+            <div class="login-box">
+                <div class="login-header">
+                    <h2>Sign in</h2>
+                    <p>Enter your credentials to access the system</p>
+                </div>
+                <div id="errorMessage" class="error-message"></div>
+                <form class="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required autocomplete="username" placeholder="Enter your username">
+                    </div>
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required autocomplete="current-password" placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="login-btn" id="loginBtn">Sign in</button>
+                </form>
+                <div class="login-footer">
+                    <p>© 2026 TSE Roster Management System</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('errorMessage');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Disable button during login
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+            errorDiv.style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store session
+                    localStorage.setItem('sessionId', data.sessionId);
+                    localStorage.setItem('username', data.username);
+                    localStorage.setItem('role', data.role);
+                    localStorage.setItem('fullName', data.fullName);
+                    
+                    // Redirect to main page
+                    window.location.href = '/';
+                } else {
+                    errorDiv.textContent = data.message || 'Invalid username or password';
+                    errorDiv.style.display = 'block';
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Sign in';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Login failed. Please try again.';
+                errorDiv.style.display = 'block';
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign in';
+            }
+        }
+    </script>
+</body>
+</html>

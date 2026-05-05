@@ -1,0 +1,20 @@
+---
+applications:
+- name: shift-roster-app
+  memory: 512M
+  instances: 1
+  buildpack: java_buildpack
+  path: .
+  command: java -cp "bin:lib/*" Main
+  env:
+    JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 11.+ } }'
+    # DB2 Configuration - IBM Cloud DB2 on Cloud (Tokyo)
+    DB2_HOSTNAME: '37ce34cb-6ab9-40ad-ac74-34329e841b97-jptok.bt1ibm.db2.ibmappdomain.cloud'
+    DB2_PORT: '32640'
+    DB2_DATABASE: 'bludb'
+    DB2_USERNAME: 'ee247a53'
+    DB2_PASSWORD: 'hkkrTSp2JYAzkGJh'
+  routes:
+  - route: shift-roster-app.mybluemix.net
+
+# Made with Bob
